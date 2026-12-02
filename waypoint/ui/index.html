@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waypoint Browser Agent</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">↗</span> Waypoint</div>
+    <span class="product">Browser agent</span>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Give the browser a goal.</h1>
+      <p>Follow every page visit, failed request, and piece of evidence.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel setup">
+        <h2>New run</h2>
+        <form id="run-form">
+          <label for="goal">Research goal</label>
+          <textarea id="goal" rows="4" maxlength="1500" required placeholder="What should the agent find?"></textarea>
+          <label for="url">Start URL</label>
+          <input id="url" type="url" maxlength="2048" placeholder="https://example.com" required>
+          <div class="step">
+            <label for="steps">Page limit</label>
+            <input id="steps" type="number" min="1" max="16" value="10" required>
+          </div>
+          <button id="live" type="submit">Start research <span aria-hidden="true">↗</span></button>
+          <button id="demo" class="secondary" type="button">Run supplier demo</button>
+          <p class="hint">The demo runs without an API key. Live research follows public HTML links on the start hostname.</p>
+        </form>
+      </section>
+      <section class="panel activity" aria-labelledby="activity-title">
+        <header class="activity-header">
+          <h2 id="activity-title">Run activity</h2>
+          <span id="status" class="status" role="status">Ready</span>
+        </header>
+        <p id="empty" class="empty">Start a run to see the agent’s steps here.</p>
+        <ol id="events" aria-label="Agent steps"></ol>
+        <section id="result" class="result" hidden aria-labelledby="result-title">
+          <h3 id="result-title"></h3>
+          <p id="answer"></p>
+          <p id="reason"></p>
+          <ul id="sources" aria-label="Source excerpts"></ul>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
